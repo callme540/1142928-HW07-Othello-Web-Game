@@ -35,7 +35,7 @@
       <div class="header-tag">8-BIT STRATEGY GAME</div>
     </header>
     <section class="menu-hero">
-      <div class="hero-copy"><p class="eyebrow">WELCOME, PLAYER ONE</p><h1>翻轉棋盤，<br><span>改寫勝負。</span></h1><p>每一步都是策略，每一次翻轉都可能逆轉戰局。</p></div>
+      <div class="hero-copy"><p class="eyebrow" id="welcomeText">WELCOME, PLAYER ONE</p><h1>翻轉棋盤，<br><span>改寫勝負。</span></h1><p>每一步都是策略，每一次翻轉都可能逆轉戰局。</p></div>
       <div class="hero-art" aria-hidden="true"><div class="hero-board">
         <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
         <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
@@ -148,7 +148,7 @@
     <ol><li>玩家先手，必須落在能夾住對方棋子的位置。</li><li>被夾住的棋子會在橫、直、斜八個方向翻轉。</li><li>沒有合法位置時自動跳過回合，雙方皆無法落子時結束。</li><li>棋子較多的一方獲勝。角落通常是重要的戰略位置。</li></ol>
     <button id="rulesOk" class="pixel-button">GOT IT</button>
   </dialog>
-  <div id="toast" class="toast" role="status"></div>
+  <div id="transitionOverlay" class="transition-overlay hidden"><div class="transition-frame"><span class="transition-kicker">PIXEL ARCADE SYSTEM</span><strong id="transitionTitle">READY PLAYER ONE</strong><span class="transition-sub">GET READY!</span></div></div>\n  <div id="effectLayer" class="effect-layer" aria-hidden="true"></div>\n  <div id="toast" class="toast" role="status"></div>
   <script src="game.js"></script>
 </body>
 </html>
