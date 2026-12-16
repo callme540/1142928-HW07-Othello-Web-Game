@@ -3,73 +3,152 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#10251f">
-  <title>1142928-HW07 | Othello</title>
+  <meta name="theme-color" content="#101820">
+  <title>1142928-HW07 — PIXEL OTHELLO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app-shell">
-    <header class="topbar">
-      <div class="brand"><div class="brand-mark">O</div><div><p class="eyebrow">WEB GAME · HOMEWORK 07</p><h1>1142928-HW07 <span>OTHELLO</span></h1></div></div>
-      <div class="top-actions">
-        <button id="soundToggle" class="icon-button" aria-label="切換音效">♫ <span>音效開啟</span></button>
-        <button id="musicToggle" class="icon-button" aria-label="切換背景音樂">♪ <span>音樂開啟</span></button>
+  <div id="bootScreen" class="screen boot-screen">
+    <div class="boot-scanlines"></div>
+    <div class="boot-content">
+      <div class="pixel-orbit"><span></span><span></span><span></span><span></span></div>
+      <div class="boot-kicker">INSERT COIN · PLAYER 1</div>
+      <h1 class="boot-logo">PIXEL<br><em>OTHELLO</em></h1>
+      <div class="boot-board" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
+      <p class="boot-loading">LOADING GAME<span class="loading-dots">...</span></p>
+      <button id="skipIntro" class="pixel-button boot-button">PRESS START</button>
+    </div>
+    <div class="boot-footer">1142928-HW07 <span>© PIXEL ARCADE</span></div>
+  </div>
+
+  <main id="menuScreen" class="screen menu-screen hidden">
+    <header class="menu-header">
+      <div class="mini-brand"><span class="brand-chip">◈</span><div><small>1142928-HW07</small><strong>PIXEL OTHELLO</strong></div></div>
+      <div class="header-tag">8-BIT STRATEGY GAME</div>
     </header>
-
-    <section class="intro">
-      <div><p class="eyebrow">CLASSIC STRATEGY · 8 × 8</p><h2>每一步，都是反轉局勢的機會。</h2><p class="subheading">與電腦展開一場黑白棋對決。掌握角落、控制棋盤，取得最後勝利。</p></div>
-      <div class="round-chip"><span class="pulse"></span><span id="gameState">準備開始</span></div>
+    <section class="menu-hero">
+      <div class="hero-copy"><p class="eyebrow">WELCOME, PLAYER ONE</p><h1>翻轉棋盤，<br><span>改寫勝負。</span></h1><p>每一步都是策略，每一次翻轉都可能逆轉戰局。</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="hero-board">
+        <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+        <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+        <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+        <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
+      </div><div class="floating-disc disc-dark"></div><div class="floating-disc disc-light"></div></div>
     </section>
 
-    <section class="game-layout">
-      <aside class="panel player-panel">
-        <div class="panel-label">PLAYER 01</div>
-        <div class="player-heading"><div class="disc black-disc"></div><div><h3>玩家</h3><p>BLACK · 你</p></div></div>
-        <div class="score-number" id="blackScore">2</div>
-        <div class="score-caption">目前棋子數</div>
-        <div class="turn-indicator active" id="blackTurn"><span></span>你的回合</div>
-        <div class="panel-divider"></div>
-        <div class="stat-row"><span>棋子佔比</span><strong id="blackPercent">50%</strong></div>
-        <div class="meter"><span id="blackMeter" style="width:50%"></span></div>
-      </aside>
-
-      <section class="board-wrap">
-        <div class="board-topline"><span>THE BOARD</span><span>8 × 8 GRID</span></div>
-        <div id="board" class="board" role="grid" aria-label="黑白棋棋盤"></div>
-        <div class="board-legend"><span><i class="legend-dot legal"></i>可落子位置</span><span><i class="legend-dot last"></i>最近落子</span></div>
-      </section>
-
-      <aside class="panel player-panel">
-        <div class="panel-label">PLAYER 02</div>
-        <div class="player-heading"><div class="disc white-disc"></div><div><h3>電腦</h3><p>WHITE · AI</p></div></div>
-        <div class="score-number" id="whiteScore">2</div>
-        <div class="score-caption">目前棋子數</div>
-        <div class="turn-indicator" id="whiteTurn"><span></span>電腦思考中</div>
-        <div class="panel-divider"></div>
-        <div class="stat-row"><span>棋子佔比</span><strong id="whitePercent">50%</strong></div>
-        <div class="meter"><span id="whiteMeter" style="width:50%"></span></div>
-      </aside>
-    </section>
-
-    <section class="bottom-layout">
-      <div class="panel status-panel"><div class="status-icon">✦</div><div><p class="panel-label">GAME STATUS</p><strong id="statusText">請選擇棋盤上發光的位置落子</strong><p id="statusHint">黑棋先行 · 電腦使用策略型 AI</p></div></div>
-      <div class="controls">
-        <button id="restartBtn" class="primary-button">↻ <span>重新開始</span></button>
-        <button id="helpBtn" class="secondary-button">？ <span>遊戲規則</span></button>
+    <section class="setup-panel">
+      <div class="section-title"><span>01</span><h2>玩家設定</h2><i></i></div>
+      <label class="field-label" for="playerName">你的玩家名稱</label>
+      <input id="playerName" class="pixel-input" maxlength="12" value="PLAYER 1" placeholder="輸入你的名稱">
+      <div class="section-title second-title"><span>02</span><h2>遊戲設定</h2><i></i></div>
+      <div class="setting-grid">
+        <div class="setting-card">
+          <label class="field-label">下一步提示</label>
+          <div class="segmented" id="hintOptions"><button class="selected" data-value="on">需要提示</button><button data-value="off">不需要</button></div>
+          <small>開啟後可查看建議落子位置</small>
+        </div>
+        <div class="setting-card">
+          <label class="field-label">遊戲模式</label>
+          <div class="segmented" id="modeOptions"><button class="selected" data-value="normal">一般模式</button><button data-value="skill">技能模式</button></div>
+          <small id="modeDescription">經典規則，專注棋盤策略。</small>
+        </div>
+        <div class="setting-card">
+          <label class="field-label">AI 難度</label>
+          <div class="difficulty-options" id="difficultyOptions">
+            <button data-value="easy"><b>簡單</b><small>EASY</small></button>
+            <button class="selected" data-value="hard"><b>困難</b><small>HARD</small></button>
+            <button data-value="hell"><b>地獄</b><small>HELL</small></button>
+          </div>
+          <small id="difficultyDescription">會思考位置與翻轉收益。</small>
+        </div>
+        <div class="setting-card">
+          <label class="field-label">棋盤顏色</label>
+          <div class="swatch-row" id="boardColors">
+            <button class="swatch selected" data-value="classic" aria-label="經典綠"></button>
+            <button class="swatch" data-value="night" aria-label="夜幕藍"></button>
+            <button class="swatch" data-value="berry" aria-label="莓果紫"></button>
+            <button class="swatch" data-value="sand" aria-label="復古沙"></button>
+          </div>
+          <small>選擇你喜歡的棋盤配色。</small>
+        </div>
+        <div class="setting-card">
+          <label class="field-label">你的棋子顏色</label>
+          <div class="piece-options" id="pieceColors">
+            <button class="piece-choice selected" data-value="mono"><i class="sample-piece mono-player"></i><span>黑白</span></button>
+            <button class="piece-choice" data-value="ruby"><i class="sample-piece ruby-player"></i><span>紅藍</span></button>
+            <button class="piece-choice" data-value="mint"><i class="sample-piece mint-player"></i><span>薄荷</span></button>
+          </div>
+          <small>電腦棋子會自動搭配對比色。</small>
+        </div>
+        <div class="setting-card sound-card">
+          <label class="field-label">街機音效</label>
+          <div class="segmented" id="musicOptions"><button class="selected" data-value="on">音樂開</button><button class="selected" data-value="sfx">音效開</button></div>
+          <small>進入遊戲後仍可隨時切換。</small>
+        </div>
       </div>
+      <button id="startGame" class="pixel-button start-button">▶ START GAME</button>
     </section>
-    <footer><span>1142928 · HW07</span><span>OTHELLO / REVERSI</span><span>PLAY SMART. TURN THE GAME.</span></footer>
+    <footer class="menu-footer"><span>© 1142928 · HW07</span><span>PRESS START TO PLAY</span><span>PIXEL ARCADE SYSTEM</span></footer>
   </main>
 
-  <dialog id="messageDialog" class="modal">
-    <div class="modal-symbol" id="modalSymbol">✦</div><p class="eyebrow">GAME FINISHED</p><h2 id="modalTitle">遊戲結束</h2><p id="modalMessage"></p><button id="modalRestart" class="primary-button">再玩一局</button>
+  <main id="gameScreen" class="screen game-screen hidden">
+    <header class="game-header">
+      <button id="backToMenu" class="small-pixel-button">◀ MENU</button>
+      <div class="game-title"><small>1142928-HW07</small><strong>PIXEL OTHELLO</strong></div>
+      <div class="header-tools"><button id="musicToggle" class="small-pixel-button">♫ BGM ON</button><button id="soundToggle" class="small-pixel-button">♪ SFX ON</button></div>
+    </header>
+    <div class="game-meta"><span id="modeBadge">NORMAL MODE</span><span id="difficultyBadge">AI · HARD</span><span id="roundBadge">ROUND 01</span></div>
+    <section class="game-layout">
+      <aside class="player-card human-card">
+        <div class="player-card-top"><span class="pixel-avatar">P1</span><span class="player-tag">YOU</span></div>
+        <h2 id="humanName">PLAYER 1</h2><div class="player-subtitle">HUMAN PLAYER</div>
+        <div class="big-score" id="humanScore">2</div><div class="score-label">棋子數</div>
+        <div class="turn-pill active" id="humanTurn">● YOUR TURN</div>
+      </aside>
+      <section class="board-area">
+        <div class="board-heading"><span>GAME FIELD</span><span>8 × 8</span></div>
+        <div id="board" class="board theme-classic" role="grid" aria-label="黑白棋棋盤"></div>
+        <div class="board-legend"><span><i class="legend-legal"></i>合法位置</span><span><i class="legend-last"></i>最近落子</span><span><i class="legend-hint"></i>提示位置</span></div>
+      </section>
+      <aside class="player-card ai-card">
+        <div class="player-card-top"><span class="pixel-avatar ai-avatar">CPU</span><span class="player-tag">RIVAL</span></div>
+        <h2>ARCADE AI</h2><div class="player-subtitle">COMPUTER</div>
+        <div class="big-score" id="aiScore">2</div><div class="score-label">棋子數</div>
+        <div class="turn-pill" id="aiTurn">● AI THINKING</div>
+      </aside>
+    </section>
+    <section class="game-bottom">
+      <div class="status-box"><span class="status-icon">!</span><div><small>GAME MESSAGE</small><strong id="statusText">選擇棋盤上閃爍的位置落子！</strong></div></div>
+      <div class="game-actions"><button id="hintButton" class="pixel-button secondary-action">✦ NEXT HINT</button><button id="restartButton" class="pixel-button secondary-action">↻ RESTART</button></div>
+    </section>
+    <section id="skillPanel" class="skill-panel hidden">
+      <div class="skill-heading"><span>★ SPECIAL SKILLS</span><small>每種技能每局限用一次</small></div>
+      <div class="skill-list">
+        <button class="skill-card" data-skill="double"><span class="skill-icon">»</span><span><b>捷足先登</b><small>本回合可以額外再下一顆</small></span><em>USE</em></button>
+        <button class="skill-card" data-skill="undo"><span class="skill-icon">↶</span><span><b>悔到過去</b><small>撤銷上一手棋，回到落子前</small></span><em>USE</em></button>
+        <button class="skill-card" data-skill="invert"><span class="skill-icon">⇄</span><span><b>顛倒是非</b><small>將棋盤上的雙方棋子全部交換</small></span><em>USE</em></button>
+      </div>
+    </section>
+    <footer class="game-footer"><span id="footerPlayer">PLAYER 1</span><span>GOOD LUCK & HAVE FUN!</span><span>PIXEL OTHELLO v2.0</span></footer>
+  </main>
+
+  <dialog id="resultDialog" class="pixel-dialog">
+    <div class="dialog-pixel-icon">★</div><small>GAME OVER</small><h2 id="resultTitle">YOU WIN!</h2><p id="resultMessage"></p><div class="dialog-actions"><button id="playAgain" class="pixel-button">PLAY AGAIN</button><button id="resultMenu" class="small-pixel-button">MAIN MENU</button></div>
   </dialog>
-  <dialog id="helpDialog" class="modal help-modal">
-    <button class="close-modal" id="closeHelp" aria-label="關閉">×</button><p class="eyebrow">HOW TO PLAY</p><h2>黑白棋遊戲規則</h2>
-    <ol><li>玩家使用黑棋，電腦使用白棋，黑棋先行。</li><li>落子時，必須至少夾住一枚對方棋子，才能翻轉棋子。</li><li>夾住的方向包含橫向、縱向及斜向，可同時翻轉多個方向。</li><li>沒有合法位置時會自動跳過回合；雙方都無法落子時遊戲結束。</li><li>遊戲結束後，棋子數量較多的一方獲勝。</li></ol>
-    <button id="closeHelp2" class="primary-button">我知道了</button>
+  <dialog id="rulesDialog" class="pixel-dialog rules-dialog">
+    <button id="closeRules" class="dialog-close">×</button><small>HOW TO PLAY</small><h2>遊戲規則</h2>
+    <ol><li>玩家先手，必須落在能夾住對方棋子的位置。</li><li>被夾住的棋子會在橫、直、斜八個方向翻轉。</li><li>沒有合法位置時自動跳過回合，雙方皆無法落子時結束。</li><li>棋子較多的一方獲勝。角落通常是重要的戰略位置。</li></ol>
+    <button id="rulesOk" class="pixel-button">GOT IT</button>
   </dialog>
+  <div id="toast" class="toast" role="status"></div>
   <script src="game.js"></script>
 </body>
 </html>
